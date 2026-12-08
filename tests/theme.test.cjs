@@ -105,3 +105,69 @@ test("404 page without appearance button can honor prior choice safely", () => {
 test("appearance script contains no network calls, external dependency, or telemetry", () => {
   assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|sendBeacon|document\.cookie|https?:\/\//);
 });
+
+function makeNavigationPage() {
+  const listeners = {};
+  const documentListeners = {};
+  const focused = [];
+  const summary = { focus(options) { focused.push(["summary", options.preventScroll]); } };
+  const destination = { focus(options) { focused.push(["destination", options.preventScroll]); } };
+  const link = { getAttribute(name) { return name === "href" ? "#pillars" : null; }, closest() { return this; } };
+  const external = { getAttribute() { return "https://github.com/GoreeCloud"; }, closest() { return this; } };
+  const outside = {};
+  const menu = {
+    open: true,
+    querySelector(name) { return name === "summary" ? summary : null; },
+    contains(node) { return [summary, link, external, menu].includes(node); },
+    addEventListener(name, cb) { listeners[name] = cb; },
+  };
+  const document = {
+    documentElement: { setAttribute() {} },
+    activeElement: outside,
+    querySelector(name) { return name === ".mobile-menu" ? menu : null; },
+    getElementById(id) { return id === "pillars" ? destination : null; },
+    addEventListener(name, cb) { documentListeners[name] = cb; },
+  };
+  vm.runInNewContext(source, { document, window: { localStorage: { getItem() { return null; } } } });
+  return { menu, listeners, documentListeners, document, link, external, outside, focused };
+}
+
+test("mobile section links close the disclosure and transfer focus without canceling navigation", () => {
+  const p = makeNavigationPage();
+  p.listeners.click({ target: p.link, button: 0, preventDefault() { assert.fail("native navigation canceled"); } });
+  assert.equal(p.menu.open, false);
+  assert.deepEqual(p.focused, [["destination", true]]);
+});
+
+test("Escape closes an open disclosure and restores summary focus", () => {
+  const p = makeNavigationPage();
+  let prevented = false;
+  p.listeners.keydown({ key: "Escape", preventDefault() { prevented = true; } });
+  assert.equal(p.menu.open, false);
+  assert.equal(prevented, true);
+  assert.deepEqual(p.focused, [["summary", true]]);
+});
+
+test("modified link activation and unrelated keys preserve native disclosure state", () => {
+  const p = makeNavigationPage();
+  p.listeners.click({ target: p.link, button: 0, ctrlKey: true });
+  p.listeners.keydown({ key: "Tab" });
+  assert.equal(p.menu.open, true);
+  assert.deepEqual(p.focused, []);
+});
+
+test("external links dismiss without canceling navigation and outside clicks do not steal focus", () => {
+  const p = makeNavigationPage();
+  p.listeners.click({ target: p.external, button: 0, preventDefault() { assert.fail("native navigation canceled"); } });
+  assert.equal(p.menu.open, false);
+  assert.deepEqual(p.focused, [["summary", true]]);
+  p.menu.open = true;
+  p.documentListeners.click({ target: p.outside });
+  assert.equal(p.menu.open, false);
+  assert.deepEqual(p.focused, [["summary", true]]);
+  p.menu.open = true;
+  p.document.activeElement = p.link;
+  p.documentListeners.click({ target: p.outside });
+  assert.equal(p.menu.open, false);
+  assert.deepEqual(p.focused, [["summary", true], ["summary", true]]);
+});

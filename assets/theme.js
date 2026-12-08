@@ -40,9 +40,43 @@
   }
 
   applyTheme(initial);
-  if (!toggle) return;
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    applyTheme(root.getAttribute("data-gc-theme") === "dark" ? "light" : "dark", true);
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-gc-theme") === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  // Enhance the native disclosure without replacing its keyboard or no-JS behavior.
+  const menu = document.querySelector(".mobile-menu");
+  const summary = menu?.querySelector("summary");
+  if (!menu || !summary) return;
+
+  function closeMenu(focusTarget = summary) {
+    menu.open = false;
+    focusTarget.focus({ preventScroll: true });
+  }
+
+  menu.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a");
+    if (!menu.open || !link || !menu.contains(link)) return;
+    const href = link.getAttribute("href");
+    const destination = href?.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+    closeMenu(destination || summary);
+    // Keep normal browser link activation, hash history and scrolling intact.
+  });
+
+  menu.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    event.preventDefault();
+    closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.open || menu.contains(event.target)) return;
+    if (menu.contains(document.activeElement)) closeMenu();
+    else menu.open = false;
   });
 })();

@@ -68,6 +68,11 @@ class HomepageAcceptance(unittest.TestCase):
         self.assertEqual(len(self.markup.ids), len(set(self.markup.ids)))
         self.assertIn('href="#content"', self.html)
 
+    def test_mobile_menu_name_and_fragment_focus_targets(self):
+        self.assertIn('<summary aria-label="Navigation menu">', self.html)
+        for target in ("content", "top", "pillars", "approach", "source"):
+            self.assertIn(f'id="{target}" tabindex="-1"', self.html)
+
     def test_all_navigation_targets(self):
         self.assertGreaterEqual(len(self.markup.links), 7)
         for anchor in self.markup.links:
