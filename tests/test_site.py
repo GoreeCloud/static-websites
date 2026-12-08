@@ -201,6 +201,20 @@ class HomepageAcceptance(unittest.TestCase):
         for number, label in enumerate(("GoreeShield", "Wardveil", "GoreeCloud Mesh", "GoreeCloud UI"), 1):
             self.assertIn(f'<li><b>{number:02d}</b> {label}</li>', self.html)
 
+    def test_pillar_glyphs_follow_pinned_gc_ui_catalogue(self):
+        self.assertIn("2c5642c197c84f63c8143888e822f8d67a5f950f", self.html)
+        glyphs = re.findall(r'<span class="card-glyph" aria-hidden="true">(<svg.*?</svg>)</span>', self.html)
+        self.assertEqual(len(glyphs), 4)
+        for svg, expected in zip(glyphs, ("eyeOff", "shield", "share", "grid")):
+            element = ET.fromstring(svg)
+            self.assertEqual(element.attrib["data-gc-icon"], expected)
+            self.assertEqual(element.attrib["aria-hidden"], "true")
+            self.assertEqual(element.attrib["viewBox"], "0 0 24 24")
+            self.assertEqual(element.attrib["stroke-width"], "1.8")
+            self.assertEqual(element.attrib["stroke"], "currentColor")
+            self.assertTrue(all(child.tag.split("}")[-1] in {"path", "circle", "rect"} for child in element))
+        self.assertNotIn('class="card-tag"><span', self.html)
+
     def test_light_dark_semantic_text_contrast(self):
         def luminance(h):
             vals = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]

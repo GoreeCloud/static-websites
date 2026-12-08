@@ -409,7 +409,6 @@ h2 { margin: 0; font-size: clamp(44px,4.6vw,66px); letter-spacing: -.066em; line
 .pillar-card h3 { margin: 0 0 13px; font-size: 25px; letter-spacing: -.046em; font-weight: 765; line-height: 1.2; }
 .pillar-card .card-body p { color: var(--gc-text-soft); margin: 0; font-size: 15px; line-height: 1.7; }
 .card-tag { display: flex; align-items: center; gap: 8px; margin: 21px 0 0; padding-top: 16px; border-top: 1px solid var(--gc-outline-soft); color: var(--gc-text); font-size: 12px; line-height: 1.5; font-weight: 690; }
-.card-tag span { color: var(--gc-brand); font-size: 16px; line-height: 1; }
 .pillar-note { margin: 23px 0 0; max-width: 990px; color: var(--gc-text-soft); font-size: 13px; line-height: 1.75; }
 
 /* Philosophy section. */
@@ -630,7 +629,7 @@ h2 { margin: 0; font-size: clamp(44px,4.6vw,66px); letter-spacing: -.066em; line
 }
 @media (forced-colors: active) {
   .lens, .pillar-card, .approach-panel, .hero-art-frame, .source-section, .theme-toggle, .mobile-menu summary, .button { forced-color-adjust: auto; border: 1px solid CanvasText; box-shadow: none; }
-  .hero-emphasis, .card-tag span, .kicker { color: CanvasText; }
+  .hero-emphasis, .kicker { color: CanvasText; }
   .pulse, .status-dot, .hero-emphasis::after { background: CanvasText; }
   .source-section { background: Canvas; color: CanvasText; }
   .source-content .kicker, .source-content h2 span, .source-content > p:not(.kicker) { color: CanvasText; }
