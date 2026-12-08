@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="GoreeCloud is a privacy-first software ecosystem focused on digital ownership, thoughtful design, security, and connected systems.">
+  <meta name="description" content="GoreeCloud is a privacy-first personal and family technology project building toward digital ownership, self-hosting, thoughtful design, and connected systems.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GoreeCloud — Technology should feel yours">
   <meta property="og:description" content="Independent software. Connected by design. Built around ownership.">
@@ -42,7 +42,7 @@
           Explore GitHub <span aria-hidden="true">↗</span>
         </a>
         <details class="mobile-menu">
-          <summary><span>Menu</span><span class="menu-symbol" aria-hidden="true">☰</span></summary>
+          <summary aria-label="Navigation menu"><span>Menu</span><span class="menu-symbol" aria-hidden="true">☰</span></summary>
           <nav class="mobile-nav lens" aria-label="Mobile navigation">
             <a href="#pillars">Our pillars <span aria-hidden="true">↘</span></a>
             <a href="#approach">Our approach <span aria-hidden="true">↘</span></a>
@@ -54,15 +54,15 @@
     </div>
   </header>
 
-  <main id="content">
-    <section class="hero container" id="top" aria-labelledby="hero-title">
+  <main id="content" tabindex="-1">
+    <section class="hero container" id="top" tabindex="-1" aria-labelledby="hero-title">
       <div class="hero-content">
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Independent software. Connected by design.</p>
         <h1 id="hero-title">Technology<br>should feel <span class="hero-emphasis">yours.</span></h1>
-        <p class="hero-lead">Your data. Your choices. Your digital future. GoreeCloud is building a more personal, privacy-first ecosystem where thoughtful software and meaningful ownership belong together.</p>
+        <p class="hero-lead">GoreeCloud is a privacy-first personal and family technology project, not a business. We build toward independent software you can own, understand, and self-host.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#pillars">Discover GoreeCloud <span aria-hidden="true">↘</span></a>
-          <a class="button button-outline" href="https://github.com/GoreeCloud" target="_blank" rel="noopener noreferrer">View our work <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://github.com/GoreeCloud/goreecloud-suite" target="_blank" rel="noopener noreferrer">Browse the Suite <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hero-footnote"><span class="footnote-line" aria-hidden="true"></span> Privacy-first by intention. Open about progress.</p>
       </div>
@@ -79,6 +79,14 @@
           <div class="note-symbol" aria-hidden="true">✦</div>
           <div><span class="note-overline">A DIFFERENT DIRECTION</span><strong>Built around ownership.</strong></div>
         </div>
+        <!-- The approved image's alt already names all four pillars. This
+             responsive visual key duplicates that equivalent only visually. -->
+        <ul class="art-legend" aria-hidden="true">
+          <li><b>01</b> GoreeShield</li>
+          <li><b>02</b> Wardveil</li>
+          <li><b>03</b> GoreeCloud Mesh</li>
+          <li><b>04</b> GoreeCloud UI</li>
+        </ul>
       </div>
     </section>
 
@@ -88,7 +96,7 @@
       <span><b>03</b> Connected on your terms</span>
     </div>
 
-    <section class="section container pillars-section" id="pillars" aria-labelledby="pillars-title">
+    <section class="section container pillars-section" id="pillars" tabindex="-1" aria-labelledby="pillars-title">
       <div class="section-heading">
         <div>
           <p class="kicker">01 <span aria-hidden="true">/</span> THE FOUNDATIONS</p>
@@ -96,32 +104,33 @@
         </div>
         <p>Each layer has a clear role. Together, they define what GoreeCloud is working toward—without confusing privacy, security, connectivity, or design.</p>
       </div>
+      <!-- Decorative glyphs from GC UI src/icons.js, pinned revision 2c5642c197c84f63c8143888e822f8d67a5f950f. -->
       <div class="pillar-grid">
         <article class="pillar-card pillar-privacy">
-          <div class="card-top"><span class="card-index">01 / PRIVACY</span><span class="card-glyph" aria-hidden="true">◈</span></div>
+          <div class="card-top"><span class="card-index">01 / PRIVACY</span><span class="card-glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-gc-icon="eyeOff"><path d="m3 3 18 18M9.9 5.3A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3 3.8M6 6.5C3.5 8.5 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.8-.8"/></svg></span></div>
           <div class="card-body"><h3>GoreeShield</h3><p>Privacy on your terms. Consent, data minimization, transparency, tracking preferences, and personal information governance.</p></div>
-          <p class="card-tag"><span aria-hidden="true">↗</span> Your information. Your choice.</p>
+          <p class="card-tag">Your information. Your choice.</p>
         </article>
         <article class="pillar-card pillar-security">
-          <div class="card-top"><span class="card-index">02 / CYBERSECURITY</span><span class="card-glyph" aria-hidden="true">⌘</span></div>
+          <div class="card-top"><span class="card-index">02 / CYBERSECURITY</span><span class="card-glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-gc-icon="shield"><path d="M12 2 4 5v6c0 5 3.3 8.5 8 11 4.7-2.5 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span></div>
           <div class="card-body"><h3>Wardveil</h3><p>Cybersecurity with purpose. Threat defense, vulnerability management, monitoring, and responsible incident response.</p></div>
-          <p class="card-tag"><span aria-hidden="true">↗</span> Protection with clear boundaries.</p>
+          <p class="card-tag">Protection with clear boundaries.</p>
         </article>
         <article class="pillar-card pillar-mesh">
-          <div class="card-top"><span class="card-index">03 / INTEGRATION</span><span class="card-glyph" aria-hidden="true">⌁</span></div>
+          <div class="card-top"><span class="card-index">03 / INTEGRATION</span><span class="card-glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-gc-icon="share"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg></span></div>
           <div class="card-body"><h3>GoreeCloud Mesh</h3><p>Connection without confusion. Interoperability, service coordination, synchronization, and controlled data exchange.</p></div>
-          <p class="card-tag"><span aria-hidden="true">↗</span> Better together. Intentionally.</p>
+          <p class="card-tag">Better together. Intentionally.</p>
         </article>
         <article class="pillar-card pillar-ui">
-          <div class="card-top"><span class="card-index">04 / DESIGN LANGUAGE</span><span class="card-glyph" aria-hidden="true">✳</span></div>
+          <div class="card-top"><span class="card-index">04 / DESIGN LANGUAGE</span><span class="card-glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-gc-icon="grid"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span></div>
           <div class="card-body"><h3>GoreeCloud UI</h3><p>One recognizable experience. Accessible interfaces, purposeful depth, thoughtful interactions, and consistent design foundations.</p></div>
-          <p class="card-tag"><span aria-hidden="true">↗</span> Clear. Fluid. Distinctly GoreeCloud.</p>
+          <p class="card-tag">Clear. Fluid. Distinctly GoreeCloud.</p>
         </article>
       </div>
       <p class="pillar-note">GoreeCloud Identity supplies a distinct authentication and authorization layer across the mandatory integrated platform systems. Product maturity and deployment status vary.</p>
     </section>
 
-    <section class="section container approach-section" id="approach" aria-labelledby="approach-title">
+    <section class="section container approach-section" id="approach" tabindex="-1" aria-labelledby="approach-title">
       <div class="approach-panel">
         <div class="approach-intro">
           <p class="kicker">02 <span aria-hidden="true">/</span> THE PHILOSOPHY</p>
@@ -137,12 +146,12 @@
       </div>
     </section>
 
-    <section class="section container source-section" id="source" aria-labelledby="source-title">
+    <section class="section container source-section" id="source" tabindex="-1" aria-labelledby="source-title">
       <div class="source-glow" aria-hidden="true"></div>
       <div class="source-content">
         <p class="kicker">03 <span aria-hidden="true">/</span> BUILDING IN THE OPEN</p>
         <h2 id="source-title">A more personal cloud<br><span>starts with a different idea.</span></h2>
-        <p>Explore GoreeCloud's public repositories, see what's taking shape, and follow the evolution of a growing software ecosystem.</p>
+        <p>GoreeCloud Suite is the public catalog of user-facing applications and services. Follow the individual public repositories to see what's taking shape, what's available, and what's still planned.</p>
         <a class="button button-light" href="https://github.com/GoreeCloud" target="_blank" rel="noopener noreferrer">Explore the public source <span aria-hidden="true">↗</span></a>
         <p class="source-disclaimer">Public source does not imply a product is released, deployed, or generally available.</p>
       </div>

@@ -68,6 +68,11 @@ class HomepageAcceptance(unittest.TestCase):
         self.assertEqual(len(self.markup.ids), len(set(self.markup.ids)))
         self.assertIn('href="#content"', self.html)
 
+    def test_mobile_menu_name_and_fragment_focus_targets(self):
+        self.assertIn('<summary aria-label="Navigation menu">', self.html)
+        for target in ("content", "top", "pillars", "approach", "source"):
+            self.assertIn(f'id="{target}" tabindex="-1"', self.html)
+
     def test_all_navigation_targets(self):
         self.assertGreaterEqual(len(self.markup.links), 7)
         for anchor in self.markup.links:
@@ -75,10 +80,22 @@ class HomepageAcceptance(unittest.TestCase):
             if dest.startswith("#"):
                 self.assertIn(dest[1:], self.markup.ids, dest)
             else:
-                self.assertEqual(dest, "https://github.com/GoreeCloud")
+                self.assertIn(dest, {
+                    "https://github.com/GoreeCloud",
+                    "https://github.com/GoreeCloud/goreecloud-suite",
+                })
                 self.assertEqual(anchor.get("target"), "_blank")
                 rel = set(anchor.get("rel", "").split())
                 self.assertTrue({"noopener", "noreferrer"} <= rel)
+
+    def test_public_suite_discovery_and_mission(self):
+        catalog = "https://github.com/GoreeCloud/goreecloud-suite"
+        links = [a for a in self.markup.links if a.get("href") == catalog]
+        self.assertEqual(len(links), 1)
+        self.assertIn("Browse the Suite", self.html)
+        self.assertIn("personal and family technology project, not a business", self.html)
+        self.assertIn("public catalog of user-facing applications and services", self.html)
+        self.assertIn("Public source does not imply a product is released, deployed, or generally available.", self.html)
 
     def test_all_assets_local_and_safe(self):
         for img in self.markup.images:
@@ -137,6 +154,19 @@ class HomepageAcceptance(unittest.TestCase):
         self.assertNotIn("transition: background-color", self.css)
 
 
+    def test_mobile_menu_stays_scrollable_in_short_viewports(self):
+        rule = re.search(r"\.mobile-nav\s*\{([^}]+)\}", self.css)
+        self.assertIsNotNone(rule)
+        for contract in (
+            "max-height: calc(100vh - 100px)",
+            "max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px))",
+            "overflow-y: auto",
+            "overscroll-behavior-y: contain",
+            "scroll-padding-block: 10px",
+            "grid-auto-rows: min-content",
+        ):
+            self.assertIn(contract, rule.group(1))
+
     def test_supporting_copy_remains_readable_at_standard_sizes(self):
         rules = {
             ".pillar-card .card-body p": "15px",
@@ -150,6 +180,40 @@ class HomepageAcceptance(unittest.TestCase):
             match = re.search(r"(?m)^" + re.escape(selector) + r"\s*\{([^}]+)\}", self.css)
             self.assertIsNotNone(match, selector)
             self.assertIn("font-size: " + min_size + ";", match.group(1), selector)
+
+    def test_mobile_readability_and_font_fallback(self):
+        self.assertIn('font-family: var(--gc-font-ui);', self.css)
+        self.assertIn('font-synthesis: weight style;', self.css)
+        self.assertNotIn('font-synthesis: none', self.css)
+        self.assertIn('font-weight: 500;', self.css)
+        mobile = self.css.split('@media (max-width: 600px) {', 1)[1].split('@media (max-width: 360px)', 1)[0]
+        for contract in (
+            'font-family: Roboto, Arial, var(--gc-font-ui)',
+            'font-size: clamp(42px,11.6vw,65px)',
+            '.section { padding-top: 56px; }',
+            '.pillar-card { min-height: 0;',
+            '.hero-footnote { margin-top: 20px; font-size: 13px;',
+            '.pillar-card .card-body p { font-size: 16px;',
+            '.art-legend { display: grid;',
+        ):
+            self.assertIn(contract, mobile)
+        self.assertIn('<ul class="art-legend" aria-hidden="true">', self.html)
+        for number, label in enumerate(("GoreeShield", "Wardveil", "GoreeCloud Mesh", "GoreeCloud UI"), 1):
+            self.assertIn(f'<li><b>{number:02d}</b> {label}</li>', self.html)
+
+    def test_pillar_glyphs_follow_pinned_gc_ui_catalogue(self):
+        self.assertIn("2c5642c197c84f63c8143888e822f8d67a5f950f", self.html)
+        glyphs = re.findall(r'<span class="card-glyph" aria-hidden="true">(<svg.*?</svg>)</span>', self.html)
+        self.assertEqual(len(glyphs), 4)
+        for svg, expected in zip(glyphs, ("eyeOff", "shield", "share", "grid")):
+            element = ET.fromstring(svg)
+            self.assertEqual(element.attrib["data-gc-icon"], expected)
+            self.assertEqual(element.attrib["aria-hidden"], "true")
+            self.assertEqual(element.attrib["viewBox"], "0 0 24 24")
+            self.assertEqual(element.attrib["stroke-width"], "1.8")
+            self.assertEqual(element.attrib["stroke"], "currentColor")
+            self.assertTrue(all(child.tag.split("}")[-1] in {"path", "circle", "rect"} for child in element))
+        self.assertNotIn('class="card-tag"><span', self.html)
 
     def test_light_dark_semantic_text_contrast(self):
         def luminance(h):
