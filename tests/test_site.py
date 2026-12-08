@@ -80,10 +80,22 @@ class HomepageAcceptance(unittest.TestCase):
             if dest.startswith("#"):
                 self.assertIn(dest[1:], self.markup.ids, dest)
             else:
-                self.assertEqual(dest, "https://github.com/GoreeCloud")
+                self.assertIn(dest, {
+                    "https://github.com/GoreeCloud",
+                    "https://github.com/GoreeCloud/goreecloud-suite",
+                })
                 self.assertEqual(anchor.get("target"), "_blank")
                 rel = set(anchor.get("rel", "").split())
                 self.assertTrue({"noopener", "noreferrer"} <= rel)
+
+    def test_public_suite_discovery_and_mission(self):
+        catalog = "https://github.com/GoreeCloud/goreecloud-suite"
+        links = [a for a in self.markup.links if a.get("href") == catalog]
+        self.assertEqual(len(links), 1)
+        self.assertIn("Browse the Suite", self.html)
+        self.assertIn("personal and family technology project, not a business", self.html)
+        self.assertIn("public catalog of user-facing applications and services", self.html)
+        self.assertIn("Public source does not imply a product is released, deployed, or generally available.", self.html)
 
     def test_all_assets_local_and_safe(self):
         for img in self.markup.images:

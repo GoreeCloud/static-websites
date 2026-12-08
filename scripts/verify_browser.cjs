@@ -54,6 +54,26 @@ async function run() {
             const errors = [];
             page.on("pageerror", error => errors.push(error.message));
             await page.goto(url);
+            const catalog = page.getByRole("link", { name: "Browse the Suite", exact: true });
+            assert.equal(await catalog.count(), 1);
+            assert.equal(await catalog.getAttribute("href"), "https://github.com/GoreeCloud/goreecloud-suite");
+            assert.equal(await catalog.getAttribute("target"), "_blank");
+            assert.equal(await catalog.getAttribute("rel"), "noopener noreferrer");
+            const box = await catalog.boundingBox();
+            assert.ok(box && box.x >= 0 && box.x + box.width <= width, "catalog action fits viewport");
+            if (width === 390 && height === 844) {
+              // Fulfill the exact public destination locally: no external request or credentials.
+              await context.route("https://github.com/GoreeCloud/goreecloud-suite", route => route.fulfill({
+                status: 200, contentType: "text/html", body: "<title>Synthetic Suite destination</title>",
+              }));
+              const [popup] = await Promise.all([page.waitForEvent("popup"), catalog.click()]);
+              await popup.waitForLoadState("domcontentloaded");
+              assert.equal(popup.url(), "https://github.com/GoreeCloud/goreecloud-suite");
+              assert.equal(await popup.evaluate(() => window.opener === null), true);
+              assert.equal(page.url(), url);
+              await popup.close();
+              await context.unroute("https://github.com/GoreeCloud/goreecloud-suite");
+            }
             const activeId = () => page.evaluate(() => document.activeElement?.id);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
             await page.locator(".skip-link").focus();
