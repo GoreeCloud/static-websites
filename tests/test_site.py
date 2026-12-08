@@ -181,6 +181,26 @@ class HomepageAcceptance(unittest.TestCase):
             self.assertIsNotNone(match, selector)
             self.assertIn("font-size: " + min_size + ";", match.group(1), selector)
 
+    def test_mobile_readability_and_font_fallback(self):
+        self.assertIn('font-family: var(--gc-font-ui);', self.css)
+        self.assertIn('font-synthesis: weight style;', self.css)
+        self.assertNotIn('font-synthesis: none', self.css)
+        self.assertIn('font-weight: 500;', self.css)
+        mobile = self.css.split('@media (max-width: 600px) {', 1)[1].split('@media (max-width: 360px)', 1)[0]
+        for contract in (
+            'font-family: Roboto, Arial, var(--gc-font-ui)',
+            'font-size: clamp(42px,11.6vw,65px)',
+            '.section { padding-top: 56px; }',
+            '.pillar-card { min-height: 0;',
+            '.hero-footnote { margin-top: 20px; font-size: 13px;',
+            '.pillar-card .card-body p { font-size: 16px;',
+            '.art-legend { display: grid;',
+        ):
+            self.assertIn(contract, mobile)
+        self.assertIn('<ul class="art-legend" aria-hidden="true">', self.html)
+        for number, label in enumerate(("GoreeShield", "Wardveil", "GoreeCloud Mesh", "GoreeCloud UI"), 1):
+            self.assertIn(f'<li><b>{number:02d}</b> {label}</li>', self.html)
+
     def test_light_dark_semantic_text_contrast(self):
         def luminance(h):
             vals = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
