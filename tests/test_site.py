@@ -142,6 +142,19 @@ class HomepageAcceptance(unittest.TestCase):
         self.assertNotIn("transition: background-color", self.css)
 
 
+    def test_mobile_menu_stays_scrollable_in_short_viewports(self):
+        rule = re.search(r"\.mobile-nav\s*\{([^}]+)\}", self.css)
+        self.assertIsNotNone(rule)
+        for contract in (
+            "max-height: calc(100vh - 100px)",
+            "max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px))",
+            "overflow-y: auto",
+            "overscroll-behavior-y: contain",
+            "scroll-padding-block: 10px",
+            "grid-auto-rows: min-content",
+        ):
+            self.assertIn(contract, rule.group(1))
+
     def test_supporting_copy_remains_readable_at_standard_sizes(self):
         rules = {
             ".pillar-card .card-body p": "15px",

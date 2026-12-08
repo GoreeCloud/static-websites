@@ -503,7 +503,14 @@ h2 { margin: 0; font-size: clamp(44px,4.6vw,66px); letter-spacing: -.066em; line
     top: calc(100% + 13px);
     right: 0;
     width: min(300px,calc(100vw - 30px));
+    /* Keep every link reachable when the sticky header occupies a short viewport. */
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 10px;
     display: grid;
+    grid-auto-rows: min-content;
     gap: 3px;
     padding: 10px;
     border-radius: 20px;
